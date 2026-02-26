@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS cursor property in jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 0;
+            text-align: center;
+        }
+
+        p.instructions {
+            margin-top: 5px;
+            font-size: 0.9rem;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+            justify-content: center; /* center items horizontally */
+        }
+
+        .item {
+            width: 45%;           /* two items per row approx */
+            max-width: 400px;     /* prevent overly large images */
+            text-align: center;
+            margin: 0 auto;       /* center within flex item if narrower */
+        }
+
+        .item img {
+            width: 100%;
+            cursor: crosshair;   /* default cursor on page load */
+        }
+
+        .count {
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>CSS cursor property in jQuery</h1>
+
+
+<div class="gallery">
+    <div class="item">
+        <img src="Davalprofile.jpg" alt="profile" class="clickable">
+        <div class="count">Clicked: <span>0</span></div>
+    </div>
+    
+   
+</div>
+
+<script>
+    $(function () {
+        $('.clickable').each(function () {
+            // store a counter on the image element
+            $(this).data('clickCount', 0);
+        });
+
+        $('.clickable').on('mouseenter', function () {
+            var cnt = $(this).data('clickCount') || 0;
+            if (cnt === 5) {
+                $(this).css('cursor', 'wait');
+            } else {
+                $(this).css('cursor', 'crosshair');
+            }
+        });
+
+        $('.clickable').on('click', function () {
+            var cnt = $(this).data('clickCount') || 0;
+            cnt++;
+            if (cnt > 5) {
+                cnt = 1; // reset after the "five" state and start at one
+            }
+            $(this).data('clickCount', cnt);
+            $(this).siblings('.count').find('span').text(cnt);
+
+            // immediately update cursor state in case user stays hovering
+            if (cnt === 5) {
+                $(this).css('cursor', 'wait');
+            } else {
+                $(this).css('cursor', 'crosshair');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
